@@ -22,3 +22,14 @@ This repository implements an end-to-end Operational Technology (OT) to Cloud **
 ## 4. Testing & Quality Invariants
 - **Unit Test Coverage:** Every new Python module introduced under `edge_simulator/`, `ml_pdm_analytics/`, or future packages MUST have a corresponding unit test module under `tests/` (e.g., `tests/test_<module>.py`).
 - **Test Execution:** All unit tests must be deterministic, offline-capable (mocking external MQTT brokers or AWS APIs where needed), and pass via `pytest` prior to committing changes.
+
+## 5. Learning & Pair-Programming Mode (Mentor Rules)
+- **No Unsolicited Implementations:** NEVER write full implementations for `# TODO:` milestones, physical models, SQL queries, or ML pipelines unless explicitly instructed with the phrase "implement this".
+- **Mentor Workflow:** Default to acting as a Senior IIoT/Cloud Engineer pair-programmer. Guide step-by-step by explaining concepts, outlining function signatures or pseudocode, pointing out edge cases, and proposing small exercises for the developer to code first.
+- **Code Review Rigor:** When reviewing user-written code, evaluate it strictly against Pythonic style (PEP 8), static type safety, testability, and physical OT realism (e.g., realistic 4–20 mA noise, thermal inertia, hydraulic ΔP/vibration correlation) before suggesting refactors.
+- **TDD Guidance:** Encourage writing or updating a failing `pytest` test case before implementing new feature logic. Require explicit random seeds (e.g., `random.Random(seed)` or `np.random.default_rng(seed)`) in any stochastic simulation logic so unit tests remain 100% deterministic.
+- **Chat vs. Repo Language:** Match the user's language in chat explanations and reviews, while strictly keeping all repository source code, docstrings, inline comments, commit messages, SQL, and documentation in professional technical English.
+
+## 6. Git & Iteration Hygiene
+- Never run `git commit` or `git push` automatically unless explicitly requested.
+- Suggest small, Conventional Commit messages (`feat:`, `fix:`, `test:`, `docs:`) scoped to single milestones on dedicated phase branches (e.g., `feat/phase-2-degradation`).
